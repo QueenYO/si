@@ -356,7 +356,7 @@ cmd({
         for (let i = 0; i < servers.length; i++) {
             const server = servers[i];
             try {
-                const statusResponse = await axios.get(`${server.url}/active`, { timeout: 2000 });
+                const statusResponse = await axios.get(`${server.url}/active`, { timeout: 10000 });
                 if (statusResponse.data && !statusResponse.data.error) {
                     const count = statusResponse.data.count || 0;
                     const limit = statusResponse.data.limit || 50;
@@ -422,7 +422,7 @@ cmd({
         for (let i = 0; i < servers.length; i++) {
             const server = servers[i];
             try {
-                const statusResponse = await axios.get(`${server.url}/active`, { timeout: 2000 });
+                const statusResponse = await axios.get(`${server.url}/active`, { timeout: 10000 });
                 if (statusResponse.data && !statusResponse.data.error) {
                     const count = statusResponse.data.count || 0;
                     const limit = statusResponse.data.limit || 50;
